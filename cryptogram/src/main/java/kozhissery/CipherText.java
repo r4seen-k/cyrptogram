@@ -20,9 +20,6 @@ class CipherText {
         for (int i = 65; i <= 90; i++) {
             this.alphabet.add((char) i);
         }
-        for (int j = 0; j < 26; j++) {
-            this.replacements.add('.');
-        }
     }
 
     public CipherText(String text, String key) {
@@ -35,9 +32,6 @@ class CipherText {
         for (int i = 65; i <= 90; i++) {
             alphabet.add((char) i);
         }
-        for (int j = 0; j < 26; j++) {
-            this.replacements.add('.');
-        }
     }
 
     public ArrayList<Character> getReplacement() {
@@ -45,7 +39,7 @@ class CipherText {
     }
 
     public void makeKeyK1() {
-        int start = 25;
+        int start = this.rand.nextInt(26);
 
         ArrayList<Character> keySeperated = new ArrayList<>();
         for (int j = 0; j < this.key.length(); j++) {
@@ -55,32 +49,20 @@ class CipherText {
         }
         System.out.println(start);
 
-        for (int k = 1; k <= keySeperated.size(); k++) {
-            if (start + k <= 26) {
-                this.replacements.set(k + start - 1, keySeperated.get(k - 1));
-            } else {
-                this.replacements.set(Math.floorMod(k + start - 1, 26), keySeperated.get(k - 1));
-            }
-        }
-
-        for (int i = 65; i < 65 + start; i++) {
-            if (!this.replacements.contains((char) i)) {
-                int index = i - 65;
-                while (!(this.replacements.get(index) == '.')) {
-                    index += 1;
-                }
-                this.replacements.set(index, (char) i);
-            }
-        }
-
-        this.replacements.removeIf(item -> item.equals('.'));
+        ArrayList<Character> unorderedChars = new ArrayList<>();
+        unorderedChars.addAll(keySeperated);
 
         for (int i = 0; i < 26; i++) {
-
-            char letter = this.alphabet.get((start + i) % 26);
-            if (!this.replacements.contains(letter)) {
-                this.replacements.add(letter);
+            if (!unorderedChars.contains(this.alphabet.get(i))) {
+                unorderedChars.add(this.alphabet.get(i));
             }
         }
+
+        ArrayList<Character> unorderedChars2 = new ArrayList<>(unorderedChars);
+        for (int k = 0; k <= 25; k++) {
+            unorderedChars2.set((k + start) % 26, unorderedChars.get(k));
+        }
+
+        this.replacements = unorderedChars2;
     }
 }
