@@ -2,6 +2,8 @@ package kozhissery;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        CipherText cipher = new CipherText("Scioly is kinda goated", "birb");
+        cipher.makeKeyK1();
+        System.out.println(cipher.getReplacement().toString());
     }
 }
