@@ -5,6 +5,7 @@ import java.util.Random;
 
 class CipherText {
     private String text;
+    private String cipheredText;
     private ArrayList<Character> replacements;
     private ArrayList<Character> alphabet;
     private Random rand;
@@ -30,12 +31,20 @@ class CipherText {
         this.key = key;
 
         for (int i = 65; i <= 90; i++) {
-            alphabet.add((char) i);
+            this.alphabet.add((char) i);
         }
     }
 
     public ArrayList<Character> getReplacement() {
         return this.replacements;
+    }
+
+    public ArrayList<Character> getAlphabet() {
+        return this.alphabet;
+    }
+
+    public String getCipheredText() {
+        return this.cipheredText;
     }
 
     public void makeKeyK1() {
@@ -64,5 +73,18 @@ class CipherText {
         }
 
         this.replacements = unorderedChars2;
+    }
+
+    public void cipherTheText() {
+        char[] cipherTextChars = new char[this.text.length()];
+        for (int i = 0; i < this.text.length(); i++) {
+            if (this.alphabet.contains(Character.toUpperCase(this.text.charAt(i)))) {
+                int indexInAlphabet = this.alphabet.indexOf(Character.toUpperCase(this.text.charAt(i)));
+                cipherTextChars[i] = this.replacements.get(indexInAlphabet);
+            } else {
+                cipherTextChars[i] = this.text.charAt(i);
+            }
+        }
+        this.cipheredText = new String(cipherTextChars);
     }
 }
