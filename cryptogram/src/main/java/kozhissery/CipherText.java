@@ -48,6 +48,18 @@ class CipherText {
         return this.cipheredText;
     }
 
+    public String getQuote() {
+        return this.text;
+    }
+
+    public void setKey(String key) {
+        this.key = key;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
     private ArrayList<Character> unorderReplacements() {
         ArrayList<Character> keySeperated = new ArrayList<>();
         for (int j = 0; j < this.key.length(); j++) {
