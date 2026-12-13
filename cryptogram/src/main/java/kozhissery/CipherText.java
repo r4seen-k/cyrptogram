@@ -128,4 +128,73 @@ class CipherText {
         }
         this.cipheredText = new String(cipherTextChars);
     }
+
+    public void patristocratK1() {
+        aristocratK1();
+
+        ArrayList<Character> cipherTextChars = new ArrayList<>();
+        for (int i = 0; i < this.cipheredText.length(); i++) {
+            if (this.alphabet.contains(this.cipheredText.charAt(i))) {
+                cipherTextChars.add(this.cipheredText.charAt(i));
+            }
+        }
+
+        for (int j = 5; j < cipherTextChars.size(); j += 5) {
+            cipherTextChars.add(j, ' ');
+        }
+
+        StringBuilder newCipherText = new StringBuilder();
+
+        for (char c : cipherTextChars) {
+            newCipherText.append(c);
+        }
+
+        this.cipheredText = newCipherText.toString();
+    }
+
+    public void patristocratK2() {
+        aristocratK2();
+
+        ArrayList<Character> cipherTextChars = new ArrayList<>();
+        for (int i = 0; i < this.cipheredText.length(); i++) {
+            if (this.alphabet.contains(this.cipheredText.charAt(i))) {
+                cipherTextChars.add(this.cipheredText.charAt(i));
+            }
+        }
+
+        for (int j = 5; j < cipherTextChars.size(); j += 5) {
+            cipherTextChars.add(j, ' ');
+        }
+
+        StringBuilder newCipherText = new StringBuilder();
+
+        for (char c : cipherTextChars) {
+            newCipherText.append(c);
+        }
+
+        this.cipheredText = newCipherText.toString();
+    }
+
+    public void patristocratK3() {
+        aristocratK3();
+
+        ArrayList<Character> cipherTextChars = new ArrayList<>();
+        for (int i = 0; i < this.cipheredText.length(); i++) {
+            if (this.alphabet.contains(this.cipheredText.charAt(i))) {
+                cipherTextChars.add(this.cipheredText.charAt(i));
+            }
+        }
+
+        for (int j = 5; j < cipherTextChars.size(); j += 5) {
+            cipherTextChars.add(j, ' ');
+        }
+
+        StringBuilder newCipherText = new StringBuilder();
+
+        for (char c : cipherTextChars) {
+            newCipherText.append(c);
+        }
+
+        this.cipheredText = newCipherText.toString();
+    }
 }
