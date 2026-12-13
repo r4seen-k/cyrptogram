@@ -4,10 +4,12 @@ public class Main {
     public static void main(String[] args) {
         String quote = Quote.whoIsJason();
         CipherText cipher = new CipherText(quote, "bitterbutters");
-        cipher.makeKeyK1();
-        cipher.cipherTheText();
-        System.out.println(cipher.getAlphabet().toString());
-        System.out.println(cipher.getReplacement().toString());
+        cipher.makeKey();
+        cipher.aristocratK1();
+        System.out.println(cipher.getCipheredText());
+        cipher.aristocratK2();
+        System.out.println(cipher.getCipheredText());
+        cipher.aristocratK3();
         System.out.println(cipher.getCipheredText());
         System.out.println(quote);
     }

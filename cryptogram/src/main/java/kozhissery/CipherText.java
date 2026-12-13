@@ -10,6 +10,7 @@ class CipherText {
     private ArrayList<Character> alphabet;
     private Random rand;
     private String key;
+    private int start;
 
     public CipherText() {
         this.text = "Test test test";
@@ -47,16 +48,13 @@ class CipherText {
         return this.cipheredText;
     }
 
-    public void makeKeyK1() {
-        int start = this.rand.nextInt(26);
-
+    private ArrayList<Character> unorderReplacements() {
         ArrayList<Character> keySeperated = new ArrayList<>();
         for (int j = 0; j < this.key.length(); j++) {
             if (!keySeperated.contains(Character.toUpperCase(this.key.charAt(j)))) {
                 keySeperated.add(Character.toUpperCase(this.key.charAt(j)));
             }
         }
-        System.out.println(start);
 
         ArrayList<Character> unorderedChars = new ArrayList<>();
         unorderedChars.addAll(keySeperated);
@@ -67,20 +65,63 @@ class CipherText {
             }
         }
 
-        ArrayList<Character> unorderedChars2 = new ArrayList<>(unorderedChars);
-        for (int k = 0; k <= 25; k++) {
-            unorderedChars2.set((k + start) % 26, unorderedChars.get(k));
-        }
-
-        this.replacements = unorderedChars2;
+        return unorderedChars;
     }
 
-    public void cipherTheText() {
+    public void makeKey() {
+        this.start = this.rand.nextInt(1, 26);
+        ArrayList<Character> unorderedChars = unorderReplacements();
+
+        ArrayList<Character> orderedChars = new ArrayList<>(unorderedChars);
+        for (int k = 0; k <= 25; k++) {
+            orderedChars.set((k + this.start) % 26, unorderedChars.get(k));
+        }
+
+        this.replacements = orderedChars;
+    }
+
+    public void aristocratK2() {
         char[] cipherTextChars = new char[this.text.length()];
         for (int i = 0; i < this.text.length(); i++) {
             if (this.alphabet.contains(Character.toUpperCase(this.text.charAt(i)))) {
                 int indexInAlphabet = this.alphabet.indexOf(Character.toUpperCase(this.text.charAt(i)));
                 cipherTextChars[i] = this.replacements.get(indexInAlphabet);
+            } else {
+                cipherTextChars[i] = this.text.charAt(i);
+            }
+        }
+        this.cipheredText = new String(cipherTextChars);
+    }
+
+    public void aristocratK1() {
+        char[] cipherTextChars = new char[this.text.length()];
+        for (int i = 0; i < this.text.length(); i++) {
+            if (this.alphabet.contains(Character.toUpperCase(this.text.charAt(i)))) {
+                int indexInReplacements = this.replacements.indexOf(Character.toUpperCase(this.text.charAt(i)));
+                cipherTextChars[i] = this.alphabet.get(indexInReplacements);
+            } else {
+                cipherTextChars[i] = this.text.charAt(i);
+            }
+        }
+        this.cipheredText = new String(cipherTextChars);
+    }
+
+    public void aristocratK3() {
+        // the higher the offset the harder it is (unless its an aristocrat ig and u js
+        // solve it by brute forcing it, ignoring the k type) so i limited it to 15
+        int offset = this.rand.nextInt(1, 15);
+        ArrayList<Character> unorderedReplacements = unorderReplacements();
+        ArrayList<Character> offsetChars = new ArrayList<>(unorderedReplacements);
+
+        for (int k = 0; k <= 25; k++) {
+            offsetChars.set((k + offset) % 26, unorderedReplacements.get(k));
+        }
+
+        char[] cipherTextChars = new char[this.text.length()];
+        for (int i = 0; i < this.text.length(); i++) {
+            if (unorderedReplacements.contains(Character.toUpperCase(this.text.charAt(i)))) {
+                int indexInOffset = offsetChars.indexOf(Character.toUpperCase(this.text.charAt(i)));
+                cipherTextChars[i] = unorderedReplacements.get(indexInOffset);
             } else {
                 cipherTextChars[i] = this.text.charAt(i);
             }

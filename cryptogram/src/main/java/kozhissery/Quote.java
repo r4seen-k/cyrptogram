@@ -8,6 +8,7 @@ import java.net.http.HttpResponse;
 import com.google.gson.JsonParser;
 
 public class Quote {
+    // had some help on this function
     private static String fetchRaw() throws Exception {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://zenquotes.io/api/random")).build();
