@@ -20,11 +20,12 @@ public class Main {
         String action;
         while (gameLoop) {
             System.out.println(
-                    "\n\nList of commands\nnew quote: get a new quote\nk1 aristocrat: cipher text using k1 aristocrat");
+                    "\n\nList of commands\nnew quote: get a new quote\nk1 aristocrat: cipher text using k1 cipher");
             System.out.println(
-                    "k2 aristocrat: cipher text using k2 airstocrat\nk3 aristocrat: cipher text using k3 aristocrat");
-            System.out.println(
-                    "k1 patristocrat\nk2 patristocrat\nk3 patristocrat");
+                    "k2 aristocrat: cipher text using k2 cipher\nk3 aristocrat: cipher text using k3 cipher");
+            System.out.println("k1 patristocrat: cipher text using k1 cipher but display as a patristocrat");
+            System.out.println("k2 patristocrat: cipher text using k2 cipher but display as a patristocrat");
+            System.out.println("k3 patristocrat: cipher text using k3 cipher but display as a patristocrat");
             System.out.println("show answer: reveal the deciphered text\nexit: exit the program\n\nenter command: ");
 
             action = scanner.nextLine().trim();
